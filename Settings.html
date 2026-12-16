@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Sage Dial Settings</title>
+<style>
+:root{--acc:#2F5B58;--ink:#f3eee6;--mute:rgba(243,238,230,.62);--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13.5px/1.35 -apple-system,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 30%,#1b1a18),color-mix(in srgb,var(--acc) 14%,#141312) 60%) fixed;padding:0 18px 22px;overflow-y:auto;user-select:none;-webkit-user-select:none;transition:background .4s}
+header{position:sticky;top:0;z-index:5;margin:0 -18px;padding:16px 18px 10px;background:color-mix(in srgb,var(--acc) 30%,#1b1a18);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand svg{width:30px;height:30px;flex:none}
+.brand h1{font-size:17px;font-weight:650;margin:0;letter-spacing:.01em}
+.brand span{margin-left:auto;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:3px;background:rgba(0,0,0,.28);border-radius:11px;padding:3px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:7px 8px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:rgba(255,255,255,.15);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+section{display:none;padding-top:14px}section.on{display:block}
+h2{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:18px 2px 8px}
+h2:first-child{margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row>label{width:112px;flex:none;font-weight:600}
+.row>label small{display:block;font-weight:400;color:var(--mute);font-size:11.5px;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
+.pill{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:12.5px;border-radius:9px;padding:4px 10px;cursor:pointer;transition:background .12s,border-color .12s,transform .08s}
+.pill:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.pill:active{transform:scale(.97)}
+.pill.on{background:var(--ink);color:#1c1b19;border-color:var(--ink);font-weight:600}
+.seg{display:inline-flex;background:rgba(0,0,0,.25);border-radius:9px;padding:2px;flex-wrap:wrap}
+.seg .pill{border:0;background:none;border-radius:7px}
+.seg .pill:hover{background:rgba(255,255,255,.1)}
+.seg .pill.on{background:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px 10px;flex:1}
+.fam{display:flex;gap:5px}
+.dot{width:21px;height:21px;border-radius:50%;border:1px solid rgba(255,255,255,.28);cursor:pointer;padding:0;transition:transform .1s,box-shadow .1s}
+.dot:hover{transform:scale(1.18)}
+.dot.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,#1b1a18),0 0 0 4px var(--ink)}
+.well{position:relative;width:21px;height:21px;border-radius:50%;border:1px dashed rgba(255,255,255,.5);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:var(--mute);overflow:hidden}
+.well.on{border-style:solid;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,#1b1a18),0 0 0 4px var(--ink);color:transparent}
+.well input{position:absolute;inset:-6px;width:40px;height:40px;opacity:0;cursor:pointer}
+.stack{flex:1;display:flex;flex-direction:column;gap:7px}
+input[type=range]{flex:1;accent-color:var(--ink);height:18px}
+.val{width:42px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.ends{color:var(--mute);font-size:11.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border-radius:14px;background:var(--card);border:1px solid var(--line);padding:10px 8px 9px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.card:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.card.on{border-color:rgba(243,238,230,.75);background:rgba(255,255,255,.1)}
+.pair{display:flex;justify-content:center;gap:8px}
+.face{border:0;background:none;padding:0;cursor:pointer;color:var(--mute);font:600 10.5px -apple-system,system-ui,sans-serif;letter-spacing:.04em}
+.face svg{display:block;width:60px;height:60px;border-radius:50%;margin-bottom:3px;transition:transform .12s,box-shadow .12s}
+.face:hover svg{transform:scale(1.06)}
+.face.on{color:var(--ink)}
+.face.on svg{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,#201f1d),0 0 0 4px var(--ink)}
+.card p{margin:8px 0 0;font-weight:650;font-size:13px}
+.card small{display:block;color:var(--mute);font-size:11px;margin-top:1px}
+.note{color:var(--mute);font-size:12px;margin:0 2px 10px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+<header>
+ <div class="brand"><svg id="logo" viewBox="-50 -50 100 100"></svg><h1>Sage Dial</h1><span id="summary"></span></div>
+ <div class="tabs"><button data-t="themes" class="on">Themes</button><button data-t="colours">Colours</button><button data-t="clock">Clock</button></div>
+</header>
+<section id="themes" class="on"></section>
+<section id="colours"></section>
+<section id="clock"></section>
+<script>
+let D=/*STATE*/null;
+// Stand-alone preview (no app): example data so the page can be opened in a browser.
+if(!D)D={palette:[["Chalk","F2F0E6"],["Sage","B8CA9D"],["Harbour","5A838E"],["Midnight","21263A"],["Lagoon","2F5B58"],["Poppy","C8372D"],["Damson","4A2E32"],["Amber","C07C40"]].map(([name,hex])=>({name,hex})),
+ themes:{"Chalk":{night:"Midnight",seconds:"Amber",dial:"fine"},"Sage":{night:"Lagoon",seconds:"",dial:"classic"},"Harbour":{night:"Midnight",seconds:"Amber",dial:"classic"},"Midnight":{night:"black",seconds:"Amber",dial:"pilot"},"Lagoon":{night:"Midnight",seconds:"",dial:"classic"},"Poppy":{night:"Damson",seconds:"",dial:"fine"},"Damson":{night:"black",seconds:"Amber",dial:"fine"},"Amber":{night:"Damson",seconds:"",dial:"fine"}},
+ signature:[{name:"Porcelain",bg:"F2F0E6",night:"21263A",seconds:"C07C40",dial:"fine"},{name:"Midnight Observatory",bg:"21263A",night:"0D0F0C",seconds:"C07C40",dial:"astro"},{name:"Vintage Burgundy",bg:"4A2E32",night:"0D0F0C",seconds:"C07C40",dial:"roman"}],
+ groups:[{title:"Greys & Neutrals",indices:[0]},{title:"Greens",indices:[1]},{title:"Teals & Blues",indices:[2,4,3]},{title:"Browns & Oranges",indices:[7]},{title:"Reds",indices:[5,6]}],
+ state:{colour:4,custombg:"",nightbg:"21263A",numbers:"default",ticks:"default",markers:"numbers",hands:"numbers",seconds:"numbers",centre:"numbers",intensity:0,strength:"full",size:100,x:0,y:0,look:"raised",dial:"classic",shape:"round",finish:"matte",handstyle:"skeleton",hmarks:"capsule",mmarks:"line",movement:"mechanical",appearance:"night",showDial:true,openAtLogin:false,savePower:true,useLocation:true,liveTemp:false,themeDial:true}};
+const post=(key,value)=>{value=String(value);if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.sage)webkit.messageHandlers.sage.postMessage({key,value});else local(key,value)};
+// Browser preview only: mimic the app for simple keys.
+function local(k,v){const s=D.state;if(k==='theme'||k==='colour'){s.colour=+v;s.custombg=''}else if(['intensity','size','x','y'].includes(k))s[k]=+v;else if(['showDial','liveTemp','themeDial','openAtLogin','savePower','useLocation'].includes(k))s[k]=v==='on';else if(k==='recentre'){s.x=0;s.y=0}else if(k==='normalSize')s.size=100;else if(k in s)s[k]=v;render()}
+const el=(tag,props,kids)=>{const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>k&&e.append(k));return e};
+const groups=()=>D.groups&&D.groups.length?D.groups:[{title:'Colours',indices:D.palette.map((_,i)=>i)}];
+const hexOf=n=>n==='black'?'0D0F0C':(D.palette.find(p=>p.name===n)||{}).hex;
+const isHex=v=>/^[0-9A-Fa-f]{6}$/.test(v);
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const lum=h=>{const[r,g,b]=rgb(h).map(v=>v/255);return .2126*r+.7152*g+.0722*b};
+const NAMES={flat:'Flat',raised:'Raised',step:'Raised + step',dome:'Soft dome',sun:'Sun-following',classic:'Classic',fine:'Fine',minimal:'Minimal',roman:'Roman',quarters:'Quarters',pilot:'Pilot',bighour:'Big hour',highlight:'Highlighted hour',digital:'Digital',stack:'Digital stacked',ring:'Digital ring',
+ daydate:'Day & date',sector:'Sector',california:'California',astro:'Astro',round:'Round',square:'Square',matte:'Matte',sunray:'Sunray',weather:'Weather',skeleton:'Skeleton',baton:'Baton',solid:'Solid',needle:'Needle',capsule:'Capsules',bar:'Bars',dot:'Dots',none:'None',line:'Lines',
+ mechanical:'Mechanical',quartz:'Quartz',auto:'Follow Mac',day:'Day',night:'Night',solar:'Sun times',eighth:'Eighth',quarter:'Quarter',half:'Half',full:'Full',double:'Double',triple:'Triple'};
+// A tiny clock face used on the theme cards and in the header.
+function mini(bg,ink,accent){const P=(r,d)=>[(r*Math.sin(d*Math.PI/180)).toFixed(1),(-r*Math.cos(d*Math.PI/180)).toFixed(1)];let s=`<circle r="49" fill="#${bg}"/><circle r="48.5" fill="none" stroke="#fff" stroke-opacity=".16"/>`;
+ for(let i=0;i<12;i++){const[a,b]=P(i%3?40:37,i*30),[c,d]=P(43,i*30);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#${ink}" stroke-width="${i%3?2:3.4}" stroke-linecap="round"/>`}
+ const h=P(22,304),m=P(33,54),x=P(36,216);
+ return s+`<line x2="${h[0]}" y2="${h[1]}" stroke="#${ink}" stroke-width="5" stroke-linecap="round"/><line x2="${m[0]}" y2="${m[1]}" stroke="#${ink}" stroke-width="3.6" stroke-linecap="round"/><line x2="${x[0]}" y2="${x[1]}" stroke="#${accent}" stroke-width="1.6" stroke-linecap="round"/><circle r="3.6" fill="#${ink}"/>`}
+const dayInk=bg=>lum(bg)>.38?mix(bg,'16200f',.82):mix(bg,'ffffff',.86);
+const nightInk=c=>lum(c)<.3?mix(c,'ffffff',.5):c;
+function face(mode,bg,ink,accent,key,idx,active){const b=el('button',{className:'face'+(active&&D.state.appearance===mode?' on':''),title:'Use this theme, '+mode,onclick:e=>{e.stopPropagation();post('appearance',mode);post(key,idx)}});
+ b.innerHTML=`<svg viewBox="-50 -50 100 100">${mini(bg,ink,accent)}</svg>`;b.append(mode==='day'?'DAY':'NIGHT');return b}
+function card(name,bg,night,accent,sub,key,idx,active){return el('div',{className:'card'+(active?' on':''),onclick:()=>post(key,idx)},
+ [el('div',{className:'pair'},[face('day',bg,dayInk(bg),accent||dayInk(bg),key,idx,active),face('night',night,nightInk(bg),accent||nightInk(bg),key,idx,active)]),el('p',{textContent:name}),el('small',{textContent:sub})])}
+const seg=(key,values,labels)=>el('div',{className:'seg'},values.map((v,i)=>el('button',{className:'pill'+(String(D.state[key])===v?' on':''),textContent:labels?labels[i]:NAMES[v],onclick:()=>post(key,v)})));
+const row=(label,hint,...kids)=>el('div',{className:'row'},[el('label',{textContent:label},[hint&&el('small',{textContent:hint})]),...kids]);
+const toggle=(key,onText,offText)=>el('button',{className:'pill'+(D.state[key]?' on':''),textContent:D.state[key]?onText:offText,onclick:()=>post(key,D.state[key]?'off':'on')});
+function themes(){
+ const s=document.getElementById('themes'),dialOn=D.state.themeDial!==false,kids=[
+  el('div',{className:'panel'},[row('Day / night','',seg('appearance',['auto','day','night','solar'])),row('Dial style','with each theme',toggle('themeDial','Use each theme’s dial','Colours only'))]),
+  el('p',{className:'note',style:'margin-top:10px',textContent:'Click a small clock to use that theme by day or by night. Click the name to keep the current day/night setting.'})];
+ if(D.signature&&D.signature.length){kids.push(el('h2',{textContent:'Signature'}),el('div',{className:'grid'},D.signature.map((t,n)=>card(t.name,t.bg,t.night,t.seconds,dialOn?NAMES[t.dial]+' dial':'Colours only','signature',n,false))))}
+ groups().forEach(g=>{kids.push(el('h2',{textContent:g.title}),el('div',{className:'grid'},g.indices.map(i=>{const p=D.palette[i],t=D.themes[p.name]||{};
+  return card(p.name,p.hex,hexOf(t.night||'black')||'0D0F0C',hexOf(t.seconds),t.dial&&dialOn?NAMES[t.dial]+' dial':'Colours only','theme',i,D.state.colour===i&&!D.state.custombg)})))});
+ s.replaceChildren(...kids);
+}
+function swatches(key,opts){
+ const cur=String(key==='colour'?(D.state.custombg||D.palette[D.state.colour].hex):D.state[key]).toUpperCase(),top=el('div',{className:'chips'});
+ const pill=(txt,val)=>top.append(el('button',{className:'pill'+(cur===val.toUpperCase()?' on':''),textContent:txt,onclick:()=>post(key,val)}));
+ if(opts.def)pill(opts.def,'default');if(opts.numbers)pill('Same as numbers','numbers');if(opts.black)pill('Black','black');
+ const dots=el('div',{className:'dots'},groups().map(g=>el('div',{className:'fam',title:g.title},g.indices.map(i=>{const p=D.palette[i];return el('button',{className:'dot'+(cur===p.hex?' on':''),title:p.name,style:'background:#'+p.hex,onclick:()=>post(key,key==='colour'?i:p.hex)})}))));
+ const custom=isHex(cur)&&!D.palette.some(p=>p.hex===cur),inp=el('input',{type:'color',title:'Any colour',value:'#'+(isHex(cur)?cur:'888888').toLowerCase()});
+ inp.oninput=()=>{picking=true;post(key==='colour'?'custombg':key,inp.value.slice(1).toUpperCase())};inp.onchange=()=>{picking=false};
+ dots.append(el('span',{className:'well'+(custom?' on':''),style:custom?'background:#'+cur:'',textContent:'+'},[inp]));
+ return el('div',{className:'stack'},[top.children.length?top:null,dots]);
+}
+function slider(key,min,max,left,right){const r=el('input',{type:'range',min,max,step:1,value:D.state[key]}),v=el('span',{className:'val',textContent:D.state[key]});
+ r.oninput=()=>{v.textContent=r.value;post(key,r.value)};return el('div',{className:'chips',style:'flex-wrap:nowrap'},[el('span',{className:'ends',textContent:left}),r,el('span',{className:'ends',textContent:right}),v])}
+const act=(txt,key)=>el('button',{className:'pill',textContent:txt,onclick:()=>post(key,'go')});
+function colours(){
+ document.getElementById('colours').replaceChildren(
+  el('h2',{textContent:'Background'}),el('div',{className:'panel'},[row('Colour','',swatches('colour',{})),row('Shade','',slider('intensity',-40,40,'Darker','Brighter')),row('Strength','',seg('strength',['eighth','quarter','half','full','double','triple'])),row('At night','',swatches('nightbg',{black:1}))]),
+  el('h2',{textContent:'Clock parts'}),el('div',{className:'panel'},[row('Numbers','',swatches('numbers',{def:'Automatic'})),row('Minute ticks','',swatches('ticks',{def:'Automatic'})),row('Hour markers','',swatches('markers',{def:'Silver',numbers:1})),
+   row('Hands','',swatches('hands',{def:'Silver',numbers:1})),row('Seconds hand','',swatches('seconds',{def:'Silver',numbers:1})),row('Centre','',swatches('centre',{def:'Silver',numbers:1}))]),
+  el('div',{className:'chips',style:'margin-top:12px;justify-content:flex-end'},[act('Silver ↔ coloured markers & hands','metal'),act('Reset clock colours','resetParts')]));
+}
+function clock(){
+ document.getElementById('clock').replaceChildren(
+  el('h2',{textContent:'Face'}),el('div',{className:'panel'},[row('Dial style','',el('div',{className:'chips'},['classic','fine','minimal','roman','quarters','pilot','sector','california','bighour','highlight','daydate','astro','digital','stack','ring'].map(v=>el('button',{className:'pill'+(D.state.dial===v?' on':''),textContent:NAMES[v],onclick:()=>post('dial',v)})))),
+   row('Hands','',seg('handstyle',['skeleton','baton','solid','needle'])),row('Hour markers','',seg('hmarks',['capsule','bar','dot','none'])),row('Minute ticks','',seg('mmarks',['line','dot','none']))]),
+  el('h2',{textContent:'Case'}),el('div',{className:'panel'},[row('Shape','',seg('shape',['round','square'])),row('Look','',seg('look',['flat','raised','step','dome','sun'])),row('Finish','Weather uses internet',seg('finish',['matte','sunray','weather']))]),
+  el('h2',{textContent:'Placement'}),el('div',{className:'panel'},[row('Size','',slider('size',30,130,'Small','Big')),row('Across','',slider('x',-100,100,'Left','Right')),row('Height','',slider('y',-100,100,'Up','Down')),row('','',el('div',{className:'chips'},[act('Centre on screen','recentre'),act('Normal size','normalSize')]))]),
+  el('h2',{textContent:'Behaviour'}),el('div',{className:'panel'},[row('Movement','',seg('movement',['mechanical','quartz'])),row('Day / night','',seg('appearance',['auto','day','night','solar'])),row('Clock','',toggle('showDial','Shown on desktop','Hidden')),row('Start-up','',toggle('openAtLogin','Opens when the Mac starts','Does not open at login')),row('Power','on battery',toggle('savePower','Saves power on battery','Always full motion')),row('Temperature','Astro dial',toggle('liveTemp','Live (uses internet)','Off')),row('Location','sun and weather',toggle('useLocation','Uses this Mac\u2019s location','Fixed place (Zagreb)'))]));
+}
+let dragging=false,picking=false;addEventListener('pointerdown',e=>{dragging=e.target.type==='range'});addEventListener('pointerup',()=>dragging=false);
+function render(){
+ const bg=D.state.custombg||D.palette[D.state.colour].hex;document.documentElement.style.setProperty('--acc','#'+bg);
+ document.getElementById('logo').innerHTML=mini(bg,dayInk(bg),dayInk(bg));
+ document.getElementById('summary').textContent=[D.state.custombg?'Custom colour':D.palette[D.state.colour].name,NAMES[D.state.dial],NAMES[D.state.shape]].join(' · ');
+ themes();if(!dragging&&!picking){colours();clock()}
+}
+// The app calls this after every change so the window always shows the real settings.
+window.setState=d=>{D=d;render()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
+render();
+</script></html>
